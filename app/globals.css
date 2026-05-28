@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==========================================================
+   * THEME TOKENS
+   * Light is the default. Dark applies via `class="dark"` on <html>
+   * Values are space-separated RGB so Tailwind alpha modifiers work.
+   * ========================================================== */
+  :root {
+    /* Surfaces */
+    --surface: 255 255 255;          /* page bg */
+    --surface-50: 250 250 250;       /* very subtle */
+    --surface-100: 245 245 245;      /* subtle elevated */
+    --surface-200: 235 235 235;      /* hover/section */
+    --surface-300: 226 226 226;      /* border */
+    --surface-400: 200 200 200;      /* stronger border */
+    /* Text */
+    --text: 17 24 39;                /* slate-900 */
+    --text-secondary: 75 85 99;      /* slate-600 */
+    --text-muted: 156 163 175;       /* slate-400 */
+    /* Accent (gold) */
+    --accent: 184 134 11;            /* darker gold for legibility on white */
+    --accent-light: 200 169 126;
+    --accent-dark: 133 90 0;
+    /* Brand (primary CTA) */
+    --brand: 17 24 39;               /* high-contrast dark for light theme */
+    --brand-dark: 0 0 0;
+    --brand-light: 55 65 81;
+    /* CTA / urgency (marketplace orange) — used for sale, deal, and urgency CTAs */
+    --cta: 234 88 12;                /* orange-600 */
+    --cta-dark: 194 65 12;           /* orange-700 */
+    --cta-light: 251 146 60;         /* orange-400 */
+    /* Lines */
+    --line: 229 231 235;
+  }
+
+  .dark {
+    --surface: 10 10 10;
+    --surface-50: 17 17 17;
+    --surface-100: 22 22 22;
+    --surface-200: 28 28 28;
+    --surface-300: 36 36 36;
+    --surface-400: 46 46 46;
+    --text: 245 240 235;
+    --text-secondary: 163 163 163;
+    --text-muted: 102 102 102;
+    --accent: 200 169 126;
+    --accent-light: 223 197 160;
+    --accent-dark: 166 139 91;
+    --brand: 245 245 245;
+    --brand-dark: 229 229 229;
+    --brand-light: 212 212 212;
+    /* Slightly brighter orange in dark mode for contrast */
+    --cta: 249 115 22;               /* orange-500 */
+    --cta-dark: 234 88 12;
+    --cta-light: 253 186 116;
+    --line: 38 38 38;
+  }
+
+  /* =====================================================================
+   * Reduced motion — disable transforms/animations universally so the UI
+   * remains usable for vestibular-sensitive users. Opacity transitions are
+   * still allowed because they don't induce motion sickness.
+   * ===================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    @apply scroll-smooth;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-surface text-text font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-text;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer components {
+
+  /* Glass Card */
+  .glass-card {
+    @apply bg-surface-100/60 backdrop-blur-xl border border-surface-300/50 rounded-editorial;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500 ease-editorial;
+  }
+
+  .glass-card-hover:hover {
+    @apply border-accent/30 shadow-glow;
+  }
+
+  /* Editorial Button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-3 bg-accent text-surface font-body font-semibold text-sm tracking-wider uppercase transition-all duration-300 ease-editorial rounded-editorial hover:bg-accent-light hover:shadow-glow active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center px-8 py-3 bg-transparent border border-accent/50 text-accent font-body font-semibold text-sm tracking-wider uppercase transition-all duration-300 ease-editorial rounded-editorial hover:bg-accent/10 hover:border-accent hover:shadow-glow active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center px-6 py-2 bg-transparent text-text-secondary font-body font-medium text-sm tracking-wide transition-all duration-300 ease-editorial hover:text-accent;
+  }
+
+  /* Editorial Divider */
+  .divider-accent {
+    @apply w-16 h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent;
+  }
+
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-gradient-accent bg-clip-text text-transparent;
+  }
+
+  /* Product Card Image Overlay */
+  .image-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 ease-editorial;
+  }
+
+  .image-overlay-hover:hover .image-overlay {
+    @apply opacity-100;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-surface-200 animate-shimmer;
+    background-image: linear-gradient(90deg,
+        transparent 0%,
+        rgba(200, 169, 126, 0.05) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+  }
+
+  /* Section Container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Editorial Heading */
+  .editorial-heading {
+    @apply font-display font-medium text-text tracking-tight;
+  }
+
+  /* Tag / Badge */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 bg-accent-muted text-accent text-xs font-body font-medium tracking-wider uppercase rounded-editorial;
+  }
+
+  /* Input */
+  .input-editorial {
+    @apply w-full bg-surface-100 border border-surface-300 rounded-editorial px-4 py-3 text-text font-body text-sm placeholder:text-text-muted focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Ripple animation for RippleButton */
+  .animate-ripple {
+    animation: ripple-expand 0.6s ease-out forwards;
+  }
+
+  @keyframes ripple-expand {
+    0% {
+      transform: scale(0);
+      opacity: 0.4;
+    }
+
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  /* Clip-path reveal animation */
+  .clip-reveal {
+    animation: clip-reveal-expand 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes clip-reveal-expand {
+    0% {
+      clip-path: inset(0 50% 0 50%);
+    }
+
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Checkmark draw animation for newsletter */
+  .animate-checkmark {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw-checkmark 0.5s ease-out 0.2s forwards;
+  }
+
+  @keyframes draw-checkmark {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
